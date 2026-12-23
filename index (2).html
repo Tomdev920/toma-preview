@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="toma-build" content="longspeech-pingpong-2026-12-23-b" />
+<title>تومة: الكلام الطويل وإيده مرفوعة</title>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url('./cairo-arabic.woff2') format('woff2');}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 900;font-display:swap;src:url('./cairo-latin.woff2') format('woff2');}
+:root{
+  --cream:#FCFAF5; --ink:#251f21; --ink2:#585254; --muted:#8B927F;
+  --green:#3E4A33; --green2:#4E5C42; --hair:#eae9ea; --card:#fff; --sand:#F4F0E6; --sand2:#EFEAD9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink); line-height:1.85;
+  font-family:'Cairo','Segoe UI',system-ui,Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+header.head{margin-bottom:26px}
+h1{font-size:26px;line-height:1.5;margin:0 0 10px;font-weight:800;letter-spacing:0}
+.fact{display:inline-block;font-size:12.5px;color:var(--green2);background:var(--sand);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.intro{font-size:15px;color:var(--ink);margin:0}
+section{margin:0 0 34px}
+.label{font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin:0 0 6px;font-weight:600}
+h2{font-size:19px;margin:0 0 14px;font-weight:700}
+p{margin:0 0 12px;font-size:14.5px}
+.muted{color:var(--muted);font-size:12.5px}
+
+/* demo */
+.demo{max-width:460px;margin:0 auto}
+.stage{position:relative;height:560px;max-height:74vh;border-radius:22px;background:var(--cream);border:1px solid var(--hair);overflow:hidden}
+.stage video{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;background:transparent;opacity:0;transition:opacity .26s ease;pointer-events:none}
+.stage video.is-on{opacity:1}
+.hud{margin-top:10px;border:1px solid var(--hair);border-radius:16px;background:var(--card);padding:11px 13px}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;color:var(--green2);background:var(--sand);border-radius:999px;padding:4px 11px}
+.chip.live{color:#fff;background:var(--green)}
+.clock{font-size:13px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.track{margin:9px 0 8px;height:7px;border-radius:999px;background:var(--sand2);overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:var(--green);transition:width .09s linear}
+.hud-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.controls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13px;font-weight:600;color:var(--green2);background:var(--card);border:1px solid #E8E3D6;border-radius:12px;padding:9px 13px;cursor:pointer}
+button.main{color:#fff;background:var(--green);border-color:var(--green)}
+button.on{background:var(--sand)}
+button:active{transform:translateY(1px)}
+
+/* states grid */
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{border:1px solid var(--hair);border-radius:18px;padding:12px;background:var(--card)}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.num{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--sand);color:var(--green2);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.card video{width:auto;max-width:100%;height:380px;max-height:60vh;margin:0 auto;display:block;border-radius:14px;background:transparent}
+.meta{margin:8px 0 0;font-size:12px;color:var(--ink2)}
+.note{margin:6px 0 0;font-size:13.5px}
+@media(min-width:768px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.stage{height:420px}.card video{height:320px}h1{font-size:22px}}
+
+/* facts + lists */
+.facts{display:grid;gap:10px;grid-template-columns:1fr;margin:0 0 14px}
+.fact-row{display:flex;gap:10px;justify-content:space-between;border:1px solid var(--hair);border-radius:14px;padding:9px 12px;background:var(--card);font-size:13.5px}
+.fact-row b{font-weight:700;color:var(--green)}
+ol.findings{margin:0;padding-inline-start:20px;font-size:14.5px}
+ol.findings li{margin-bottom:10px}
+.callout{border:1px solid var(--hair);border-inline-start:4px solid var(--green);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 12px}
+.callout h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--green)}
+footer{border-top:1px solid var(--hair);padding-top:14px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <div class="fact">كلام 24 ثانية · لوب 2.92 ثانية · إيد مرفوعة لآخر ثانية</div>
+  <h1>لو الكلام طويل: الأنيميشن بيلف وإيده مرفوعة</h1>
+  <p class="intro">
+    المشكلة كانت إن الكلام الطويل بيخلي الأنيميشن يقف عند آخر فريم، أو يرجع لوضع الإيد النازلة، فالشخصية بتبان ساكتة وهي بتتكلم. الحل هنا: مقطع الكلام بيلف على نفسه، وإيده مرفوعة على ودنه من أول ثانية لآخر ثانية، وما ينزلش غير لما الكلام يخلص. الديمو تحت بيشغّل 24 ثانية كلام متصلة، والعداد والخط بيوريك إن الكلام لسه ماشي.
+  </p>
+</header>
+
+<section>
+  <p class="label">ديمو</p>
+  <h2>24 ثانية كلام متصلة، وإيده مرفوعة</h2>
+  <div class="demo">
+    <div class="stage">
+      <video id="talk" class="is-on" src="./talk.webm" autoplay loop muted playsinline preload="auto" aria-label="الشخصية بتتكلم وإيدها مرفوعة، الفيديو بيلف على نفسه"></video>
+      <video id="rest" src="./listen.webm" autoplay loop muted playsinline preload="auto" aria-label="الشخصية رجعت لوضع الراحة وبتسمع"></video>
+    </div>
+    <div class="hud">
+      <div class="hud-top">
+        <span id="chip" class="chip live">بيتكلم · إيده مرفوعة</span>
+        <span id="clock" class="clock">0.0 / 24.0 ثانية</span>
+      </div>
+      <div class="track"><div id="fill" class="fill"></div></div>
+      <div class="hud-foot">
+        <span id="loops">لفة 1 من 8 · لفة واحدة = 70 فريم = 2.92 ثانية</span>
+        <span>الإيد مرفوعة من أول ثانية لآخر ثانية</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="restart" class="main" type="button">شغّل الكلام الطويل تاني</button>
+      <button id="slow" type="button">بطّئ 0.25× عشان تشوف الوصلة</button>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">
+    الفيديو بيلف 8 لفات ورا بعض (70 فريم للفة، 2.92 ثانية). العداد بيعد ثواني الكلام، والخط بيمتلئ لحد ما الكلام يخلص، وبعدها بس الشاشة بترجع لوضع الراحة «بيسمع». زر التبطيء بيبطّئ الفيديو 0.25× عشان تشوف مكان الوصلة بعينك.
+  </p>
+</section>
+
+<section>
+  <p class="label">الحالات</p>
+  <h2>كل حالة لوحدها، بيلف على نفسه</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><span class="num">1</span><h3>ترحيب</h3></div>
+      <video src="./greet.webm" autoplay loop muted playsinline preload="auto" aria-label="حالة الترحيب"></video>
+      <p class="meta">من فريم 1 لفريم 36 · 36 فريم · 1.50 ثانية</p>
+      <p class="meta">الإيد مرفوعة على جنب ودنه، الكف لبره · البق بيفتح ويقفل</p>
+      <p class="note">بيرفع إيده ويسلّم. ده أول اللي بيتشغّل لما الشاشة تفتح.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">2</span><h3>بيسمع · وضع الراحة</h3></div>
+      <video src="./listen.webm" autoplay loop muted playsinline preload="auto" aria-label="حالة السمع"></video>
+      <p class="meta">من فريم 70 لفريم 119 · 50 فريم · 2.08 ثانية</p>
+      <p class="meta">الإيد على الودن · الجسم مايل لقدام شوية</p>
+      <p class="note">ده وضع الراحة. أي وقت مفيش كلام، الشاشة بترجع هنا.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">3</span><h3>بيتكلم · اللوب</h3></div>
+      <video src="./talk.webm" autoplay loop muted playsinline preload="auto" aria-label="حالة الكلام في لوب"></video>
+      <p class="meta">فريم 1 لـ36 وبعدين 35 لـ2 بالعكس · 70 فريم · 2.92 ثانية للفة</p>
+      <p class="meta">الإيد مرفوعة طول الـ70 فريم · البق بيفتح ويقفل</p>
+      <p class="note">ده اللي بيشتغل وقت الكلام الطويل. بيلف على نفسه من غير نقزة، وإيده بتنزل بس لما الكلام يخلص.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">4</span><h3>رجوع</h3></div>
+      <video src="./back.webm" autoplay loop muted playsinline preload="auto" aria-label="حالة الرجوع"></video>
+      <p class="meta">من فريم 221 لفريم 240 · 20 فريم · 0.83 ثانية</p>
+      <p class="meta">الإيد بترجع ترفع تاني زي أول فريم</p>
+      <p class="note">ده الانتقال اللي في الفيديو الأصلي بين وضع الإيد تحت ووضعها مرفوعة.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">5</span><h3>ساكت · ثابت</h3></div>
+      <video src="./idle.webm" autoplay loop muted playsinline preload="auto" aria-label="حالة السكوت"></video>
+      <p class="meta">من فريم 45 لفريم 57 · 13 فريم · 0.54 ثانية</p>
+      <p class="meta">إيده نازلة، بقه مقفول، مفيش أي حركة</p>
+      <p class="note">زي ما هو، ثابت مجمّد. من غير تنفس ولا لف ولا أي حركة زيادة.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">ليه سبت 130–211</p>
+  <h2>ليه فريم 1–36 هو اللي بيتكلم</h2>
+  <p>
+    في الفيديو الأصلي فيه مقطع كلام طويل، من فريم 130 لـ211، بس إيده فيه متكتفة على صدره. لو استخدمته، الشخصية هتفضل تتكلم وإيدها تحت 3.4 ثانية كاملة، وبعدها ترجع لوضع الراحة، وده بالظبط اللي مش عايزينه. فريم 1–36 عنده إيده مرفوعة على جنب ودنه والكف لبره، وبقه بيفتح ويقفل على طول الـ36 فريم، فده أنسب مقطع للكلام الطويل.
+  </p>
+  <p>
+    المشكلة إن آخر فريم من المقطع مش زي أوله: الفرق بين فريم 1 وفريم 36 أكبر بحوالي 7.6 مرة من الفرق بين أي فريمين ورا بعض في نفس الفيديو (11.9 مقابل 1.6). يعني لو لفّينا 1←36←1 على طول، هيبان نقزة كل لفة. الحل: بنلف المقطع بالعكس — 1 لـ36 وبعدين 35 لـ2 — فالوصلة بقت بين فريم 2 وفريم 1، وده فرق عادي زي أي فريمين ورا بعض. مفيش نقزة، ومفيش فريم مكرر.
+  </p>
+  <div class="facts">
+    <div class="fact-row"><span>مقطع الكلام</span><b>فريم 1–36، وبعدين 35–2 بالعكس</b></div>
+    <div class="fact-row"><span>اللفة</span><b>70 فريم · 2.92 ثانية عند 24 فريم/ثانية</b></div>
+    <div class="fact-row"><span>الكلام في الديمو</span><b>24 ثانية = 8 لفات ورا بعض</b></div>
+    <div class="fact-row"><span>الوصلة</span><b>فريم 2 ← فريم 1، فرق عادي (1.6)</b></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">اللي طلع من الفريمات</p>
+  <h2>اللي شوفته</h2>
+  <ol class="findings">
+    <li>الإيد: شوفت فريم 1 و6 و11 و16 و21 و26 و31 و36 واحد واحد — الإيد مرفوعة على جنب الودن والكف لبره في كلهم، ومفيش فريم واحد نزلت فيه. عشان كده اللف 8 مرات على التوالي بيسيب الإيد مرفوعة طول الـ24 ثانية.</li>
+    <li>البق: بيفتح ويقفل على طول المقطع، فالكلام الطويل مش بيبان إنه واقف على فريم واحد.</li>
+    <li>الوصلة: اللف بالعكس خلّى نقطة اللف نقطة عادية، مفيش قفزة في نص اللفة ولا عند رجوعها لأولها.</li>
+    <li>الشفافية: الفيديو ألفا حقيقية (WebM بـVP9 وألفا)، مفيش خلفية ولا مربع على الكريمي. حواف الشعر والصوف نضيفة.</li>
+    <li>الرجوع: ما فيش أي حركة نزول للإيد غير بعد ما الكلام يخلص، والشاشة بترجع لوضع الراحة «بيسمع».</li>
+  </ol>
+</section>
+
+<section>
+  <p class="label">المقاسات والقطع</p>
+  <h2>إزاي اتعمل</h2>
+  <div class="facts">
+    <div class="fact-row"><span>المصدر</span><b>720×1280 · 24 فريم/ثانية · 240 فريم</b></div>
+    <div class="fact-row"><span>الخلفية</span><b>اتشالت بالكامل · WebM بألفا حقيقية</b></div>
+    <div class="fact-row"><span>القطع</span><b>1–36 كلام · 45–57 ساكت · 70–119 سمع · 221–240 رجوع</b></div>
+    <div class="fact-row"><span>الصوت</span><b>مفيش صوت، كل الفيديوهات مكتومة وبتشتغل لوحدها</b></div>
+  </div>
+  <div class="callout">
+    <h4>ملاحظة على الخلفية</h4>
+    <p style="margin:0">
+      الخلفية في الفيديو الأصلي مطبوخة جواه ومتدرجة، مش بيضا سادة. اتعملت خلفية مرجعية من أكتر فريم فاتح في كل بكسل، واتفصلت الشخصية عنها، وبعدها اتصدّرت WebM بخلفية شفافة. كل الفيديوهات هنا ألفا حقيقية، مفيش صورة ثابتة ولا بوستر في أي مكان — كلها بتشتغل من أول ما الصفحة تفتح.
+    </p>
+  </div>
+</section>
+
+<footer>
+  الفريمات والمقاسات اتاخدت من الفيديو نفسه يوم 23 ديسمبر. الصفحة دي معاينة لوحدها، وTOMA ما اتلمستش.
+</footer>
+
+</div>
+<script>
+(function () {
+  var SPEECH = 24, CYCLE = 70 / 24, CYCLES = Math.floor(SPEECH / CYCLE);
+  var talk = document.getElementById('talk');
+  var rest = document.getElementById('rest');
+  var chip = document.getElementById('chip');
+  var clock = document.getElementById('clock');
+  var fill = document.getElementById('fill');
+  var loops = document.getElementById('loops');
+  var slowBtn = document.getElementById('slow');
+  var phase = 'talk', elapsed = 0, rate = 1, last = null;
+
+  function setPhase(next) {
+    phase = next;
+    var talking = phase === 'talk';
+    talk.classList.toggle('is-on', talking);
+    rest.classList.toggle('is-on', !talking);
+    chip.textContent = talking ? 'بيتكلم · إيده مرفوعة' : 'خلص الكلام · رجع يستمع';
+    chip.classList.toggle('live', talking);
+  }
+
+  function render() {
+    clock.textContent = elapsed.toFixed(1) + ' / ' + SPEECH.toFixed(1) + ' ثانية';
+    fill.style.width = Math.min(100, (elapsed / SPEECH) * 100) + '%';
+    var n = Math.min(CYCLES, Math.floor(elapsed / CYCLE) + 1);
+    loops.textContent = 'لفة ' + (phase === 'talk' ? n : CYCLES) + ' من ' + CYCLES +
+      ' · لفة واحدة = 70 فريم = 2.92 ثانية';
+  }
+
+  function tick(t) {
+    if (last === null) last = t;
+    var dt = (t - last) / 1000;
+    last = t;
+    if (phase === 'talk') {
+      elapsed += dt * rate;
+      if (elapsed >= SPEECH) { elapsed = SPEECH; setPhase('rest'); }
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function applyRate() {
+    talk.playbackRate = rate;
+    rest.playbackRate = rate;
+  }
+
+  function start() {
+    elapsed = 0;
+    last = null;
+    try { talk.currentTime = 0; rest.currentTime = 0; } catch (e) {}
+    setPhase('talk');
+    render();
+    talk.play().catch(function () {});
+    rest.play().catch(function () {});
+  }
+
+  document.getElementById('restart').addEventListener('click', start);
+  slowBtn.addEventListener('click', function () {
+    rate = rate < 1 ? 1 : 0.25;
+    slowBtn.classList.toggle('on', rate < 1);
+    slowBtn.textContent = rate < 1 ? 'رجّع السرعة الطبيعية' : 'بطّئ 0.25× عشان تشوف الوصلة';
+    applyRate();
+  });
+  talk.addEventListener('loadedmetadata', applyRate);
+
+  var all = document.querySelectorAll('video');
+  function kick() {
+    Array.prototype.forEach.call(all, function (v) {
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  }
+  kick();
+  window.addEventListener('load', kick);
+  window.addEventListener('pageshow', kick);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var p = e.target.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    }, { threshold: 0.1 });
+    Array.prototype.forEach.call(all, function (v) { io.observe(v); });
+  }
+
+  render();
+  applyRate();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
